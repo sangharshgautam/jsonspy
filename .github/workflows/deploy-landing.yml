@@ -7,8 +7,8 @@ permissions:
   contents: write
 
 jobs:
-  deploy-landing:
-    name: Build & Deploy Landing Page
+  build-landing:
+    name: Build Landing Page
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v6
@@ -19,7 +19,23 @@ jobs:
       - run: npm ci
       - name: Build Landing Page
         run: node scripts/build_intellij_plugin.js || npm run build:landing
-      - name: Deploy Landing Page to Azure Storage ($web container)
+      - name: Upload Landing Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: landing-dist
+          path: landing/dist/
+
+  deploy-azure:
+    name: Deploy to Azure Storage
+    needs: build-landing
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: landing-dist
+          path: landing/dist
+      - name: Deploy to Azure Storage ($web container)
         if: env.AZURE_STORAGE_CONNECTION_STRING != ''
         env:
           AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
@@ -31,7 +47,18 @@ jobs:
               --source landing/dist/ \
               --connection-string "$AZURE_STORAGE_CONNECTION_STRING" \
               --overwrite true
-      - name: Deploy Landing Page to Cloudflare Pages
+
+  deploy-cloudflare:
+    name: Deploy to Cloudflare Pages
+    needs: build-landing
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: landing-dist
+          path: landing/dist
+      - name: Deploy to Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != ''
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
