@@ -7,7 +7,7 @@ export const JSONSPY_MS_STORE_URL = 'https://apps.microsoft.com/search?query=jso
 export const JSONSPY_SUPPORT_EMAIL = 'support.jsonspy@gmail.com';
 export const JSONSPY_VSCODE_URL = 'https://marketplace.visualstudio.com/items?itemName=sangharshgautam.jsonspy-vscode';
 export const JSONSPY_EDGE_EXTENSION_URL = 'https://microsoftedge.microsoft.com/addons';
-export const JSONSPY_JETBRAINS_MARKETPLACE_URL = 'https://plugins.jetbrains.com/search?search=jsonspy';
+export const JSONSPY_JETBRAINS_MARKETPLACE_URL = 'https://plugins.jetbrains.com/plugin/35836-jsonspy--enterprise-json--schema-workbench';
 
 // Direct Azure Storage Web Container Download Links (v1.0.3 MSI, MSIX & Releases)
 export const JSONSPY_DOWNLOAD_WINDOWS_MSI = 'https://jsonspyrepo.z33.web.core.windows.net/JSONSpy_1.0.3_x64.msi';
