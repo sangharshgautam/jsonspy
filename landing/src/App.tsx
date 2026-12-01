@@ -28,6 +28,7 @@ import {
   JSONSPY_VSCODE_URL,
   JSONSPY_DOWNLOAD_VSCODE_VSIX,
   JSONSPY_EDGE_EXTENSION_URL,
+  JSONSPY_JETBRAINS_MARKETPLACE_URL,
 } from './constants/links';
 import { PrivacyModal } from './components/PrivacyModal';
 
@@ -132,7 +133,7 @@ export const App: React.FC = () => {
             The ultimate Altova XMLSpy alternative for Web, Browser Extensions, VS Code, Tauri Desktop, and IntelliJ Platform IDEs. Built with Monaco Editor, SmartFix syntax recovery, Ajv/NetworkNT schema validation, and Visual React Flow designer.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-4 mb-16">
             <a
               href={JSONSPY_WEB_URL}
               target="_blank"
@@ -149,6 +150,15 @@ export const App: React.FC = () => {
               <Download className="w-4 h-4 mr-2 text-sky-600 dark:text-sky-400" />
               Download Desktop & Plugins
             </a>
+          </div>
+
+          {/* Demo GIF Preview */}
+          <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <img
+              src="/jsonspy-demo.gif"
+              alt="JSONSpy in Action - SmartFix and Schema Designer"
+              className="w-full h-auto block"
+            />
           </div>
         </div>
       </section>
@@ -237,16 +247,27 @@ export const App: React.FC = () => {
                   <Cpu className="w-6 h-6" />
                 </div>
                 <h3 className="font-bold text-slate-900 dark:text-white text-base mb-1">IntelliJ Plugin</h3>
-                <p className="text-slate-500 dark:text-slate-400 text-xs mb-6">For IntelliJ IDEA, Android Studio, WebStorm, and PyCharm.</p>
+                <p className="text-slate-500 dark:text-slate-400 text-xs mb-4">For IntelliJ IDEA, Android Studio, WebStorm, and PyCharm.</p>
               </div>
-              <a
-                href={JSONSPY_DOWNLOAD_INTELLIJ_ZIP}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs text-center border border-slate-300 dark:border-slate-700 transition"
-              >
-                Download Plugin .zip
-              </a>
+              <div className="space-y-2">
+                <a
+                  href={JSONSPY_JETBRAINS_MARKETPLACE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full flex items-center justify-center py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs text-center shadow-md transition"
+                >
+                  <Download className="w-3.5 h-3.5 mr-1.5" />
+                  JetBrains Marketplace
+                </a>
+                <a
+                  href={JSONSPY_DOWNLOAD_INTELLIJ_ZIP}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full block py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium text-[11px] text-center border border-slate-300 dark:border-slate-700 transition"
+                >
+                  Download Plugin .zip
+                </a>
+              </div>
             </div>
 
             {/* Windows */}
