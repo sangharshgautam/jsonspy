@@ -29,6 +29,7 @@ import {
   JSONSPY_DOWNLOAD_VSCODE_VSIX,
   JSONSPY_EDGE_EXTENSION_URL,
   JSONSPY_JETBRAINS_MARKETPLACE_URL,
+  JSONSPY_VERSION,
 } from './constants/links';
 import { PrivacyModal } from './components/PrivacyModal';
 
@@ -122,7 +123,7 @@ export const App: React.FC = () => {
         <div className="max-w-5xl mx-auto text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sky-700 dark:text-sky-400 text-xs font-mono mb-6 shadow-sm">
             <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>v1.0.3 Enterprise Release Now Live</span>
+            <span>v{JSONSPY_VERSION} Enterprise Release Now Live</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
