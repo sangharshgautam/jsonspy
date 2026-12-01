@@ -24,20 +24,23 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run build
-      - name: Deploy Web SPA to Azure Storage ($web container)
-        if: env.AZURE_STORAGE_CONNECTION_STRING != ''
-        env:
-          AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
-        uses: azure/CLI@v2
-        with:
-          inlineScript: |
-            az storage blob upload-batch \
-              --destination '$web' \
-              --source dist/ \
-              --connection-string "$AZURE_STORAGE_CONNECTION_STRING" \
-              --overwrite true
+#      - name: Deploy Web SPA to Azure Storage ($web container)
+#        if: env.AZURE_STORAGE_CONNECTION_STRING != ''
+#        env:
+#          AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
+#        uses: azure/CLI@v2
+#        with:
+#          inlineScript: |
+#            az storage blob upload-batch \
+#              --destination '$web' \
+#              --source dist/ \
+#              --connection-string "$AZURE_STORAGE_CONNECTION_STRING" \
+#              --overwrite true
       - name: Deploy Web SPA to Cloudflare Pages
-        if: secrets.CLOUDFLARE_API_TOKEN != ''
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
