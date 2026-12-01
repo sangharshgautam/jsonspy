@@ -15,3 +15,4 @@ export const JSONSPY_DOWNLOAD_WINDOWS_MSIX = 'https://jsonspyrepo.z33.web.core.w
 export const JSONSPY_DOWNLOAD_LINUX_DEB = 'https://github.com/sangharshgautam/jsonspy/releases/latest/download/jsonspy_1.0.3_amd64.deb';
 export const JSONSPY_DOWNLOAD_MACOS_DMG = 'https://github.com/sangharshgautam/jsonspy/releases/latest/download/jsonspy_1.0.3_x64.dmg';
 export const JSONSPY_DOWNLOAD_INTELLIJ_ZIP = 'https://github.com/sangharshgautam/jsonspy/releases/latest/download/jsonspy-plugin-1.0.3.zip';
+export const JSONSPY_DOWNLOAD_VSCODE_VSIX = 'https://github.com/sangharshgautam/jsonspy/releases/latest/download/jsonspy-vscode-1.0.3.vsix';
