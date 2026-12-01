@@ -67,4 +67,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy landing/dist --project-name=jsonspy-landing --commit-dirty=true
+          command: pages deploy landing/dist --project-name=jsonspy --commit-dirty=true
