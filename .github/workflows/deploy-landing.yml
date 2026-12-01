@@ -18,7 +18,7 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - name: Build Landing Page
-        run: node scripts/build_intellij_plugin.js || npm run build:landing
+        run: npm run build:landing
       - name: Upload Landing Artifact
         uses: actions/upload-artifact@v4
         with:
